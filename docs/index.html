@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ישראל — HolyLand (HL)</title>
+  <meta name="description" content="מאגר ידע חי על ישראל — עם, ארץ ואור" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f7ff;
+      --bg-alt: #ffffffdd;
+      --text: #1b1b2f;
+      --primary: #3f51b5;
+      --primary-soft: rgba(63, 81, 181, 0.08);
+      --accent: #ffb300;
+      --success: #00b894;
+      --shadow: 0 18px 40px rgba(31, 45, 61, 0.12);
+      --card-radius: 18px;
+      --transition: 240ms ease;
+      font-size: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --bg-alt: #0b1021e6;
+        --text: #e6ecff;
+        --primary: #7c8cff;
+        --primary-soft: rgba(124, 140, 255, 0.14);
+        --accent: #ffd166;
+        --success: #2ecc71;
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Rubik", "Assistant", "Alef", "Heebo", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 196, 73, 0.22), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(63, 81, 181, 0.18), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    header.hero {
+      padding: 120px 7vw 110px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: -40% -20%;
+      background: radial-gradient(circle at center, rgba(63, 81, 181, 0.18), transparent 70%);
+      z-index: -1;
+      filter: blur(30px);
+    }
+
+    header.hero h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      letter-spacing: 0.05em;
+    }
+
+    header.hero p.subtitle {
+      font-size: clamp(1.1rem, 2.3vw, 1.5rem);
+      margin: 18px auto 30px;
+      max-width: 720px;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      transition: transform var(--transition);
+    }
+
+    .badge:hover {
+      transform: translateY(-3px);
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .cta.secondary {
+      background: rgba(63, 81, 181, 0.12);
+      color: var(--primary);
+    }
+
+    .cta:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 24px 50px rgba(63, 81, 181, 0.35);
+    }
+
+    main {
+      padding: 0 7vw 120px;
+    }
+
+    section {
+      margin: 60px 0;
+      padding: 36px;
+      background: var(--bg-alt);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      inset: -120px auto auto -120px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(63, 81, 181, 0.08), transparent 70%);
+      transform: rotate(35deg);
+      z-index: -1;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      padding: 20px;
+      background: white;
+      color: #1b1b2f;
+      border-radius: 16px;
+      box-shadow: 0 14px 32px rgba(19, 26, 64, 0.12);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(63, 81, 181, 0.22);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .card {
+        background: rgba(11, 16, 33, 0.8);
+        color: var(--text);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .knowledge-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .knowledge-links a {
+      display: block;
+      padding: 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      background: rgba(63, 81, 181, 0.08);
+      color: inherit;
+      transition: transform var(--transition), background var(--transition);
+      font-weight: 600;
+    }
+
+    .knowledge-links a:hover {
+      transform: translateY(-4px);
+      background: rgba(63, 81, 181, 0.16);
+    }
+
+    .media-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .media-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      background: rgba(255, 255, 255, 0.9);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-card .info {
+      padding: 18px;
+    }
+
+    .media-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px rgba(63, 81, 181, 0.2);
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 184, 148, 0.12);
+      color: var(--success);
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .status-tag.pending {
+      background: rgba(63, 81, 181, 0.12);
+      color: var(--primary);
+    }
+
+    .status-tag.future {
+      background: rgba(255, 179, 0, 0.12);
+      color: var(--accent);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .checklist li {
+      position: relative;
+      padding: 14px 18px 14px 48px;
+      border-radius: 14px;
+      background: rgba(0, 184, 148, 0.08);
+      font-weight: 500;
+    }
+
+    .checklist li::before {
+      content: "✔";
+      font-weight: 700;
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--success);
+    }
+
+    .checklist li.pending {
+      background: rgba(63, 81, 181, 0.08);
+    }
+
+    .checklist li.pending::before {
+      content: "…";
+      color: var(--primary);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      border-right: 4px solid var(--primary);
+      padding: 18px 24px;
+      background: rgba(63, 81, 181, 0.06);
+      border-radius: 16px 0 0 16px;
+      position: relative;
+    }
+
+    .timeline-item::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      right: -12px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255, 179, 0, 0.25);
+    }
+
+    .timeline-item.completed {
+      border-right-color: var(--success);
+      background: rgba(0, 184, 148, 0.1);
+    }
+
+    .timeline-item.completed::after {
+      background: var(--success);
+      box-shadow: 0 0 0 6px rgba(0, 184, 148, 0.2);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .timeline-item {
+        background: rgba(124, 140, 255, 0.14);
+      }
+      .timeline-item.completed {
+        background: rgba(46, 204, 113, 0.2);
+      }
+    }
+
+    .rap {
+      font-family: "Assistant", sans-serif;
+      font-size: 1.05rem;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 18px 22px;
+      border-radius: 16px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+      line-height: 1.8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .rap {
+        background: rgba(15, 23, 42, 0.72);
+      }
+    }
+
+    .resource-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .resource-list a {
+      display: block;
+      padding: 14px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      background: rgba(63, 81, 181, 0.08);
+      font-weight: 600;
+      color: inherit;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .resource-list a:hover {
+      transform: translateY(-3px);
+      background: rgba(63, 81, 181, 0.16);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 12px 70px;
+      color: rgba(27, 27, 47, 0.66);
+    }
+
+    footer a {
+      color: inherit;
+    }
+
+    .floating-nav {
+      position: fixed;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      padding: 6px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(14px);
+      z-index: 99;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .floating-nav {
+        background: rgba(11, 16, 33, 0.82);
+        color: var(--text);
+      }
+    }
+
+    .floating-nav a {
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background var(--transition), transform var(--transition);
+      color: inherit;
+    }
+
+    .floating-nav a.active,
+    .floating-nav a:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 800px) {
+      header.hero {
+        padding: 100px 24px 90px;
+      }
+      main {
+        padding: 0 24px 80px;
+      }
+      section {
+        padding: 26px;
+      }
+      .floating-nav {
+        inset: auto 16px 24px;
+        transform: none;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="floating-nav" aria-label="ניווט עליון">
+    <a href="#vision">חזון</a>
+    <a href="#knowledge">ידע</a>
+    <a href="#media">מדיה</a>
+    <a href="#progress">התקדמות</a>
+    <a href="#roadmap">מפת דרכים</a>
+    <a href="#a4">A4</a>
+    <a href="#community">קהילה</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>ישראל — HolyLand (HL)</h1>
+    <p class="subtitle">מאגר ידע פתוח, מודפס וזורח על העם, הארץ והאור של ישראל. הכל מרוכז בקובץ אחד — HTML, CSS ו-JS — ומוכן לפריסה ב-GitHub Pages.</p>
+    <div class="badge-row">
+      <span class="badge">עם • ארץ • אור</span>
+      <span class="badge">RepoCraft בסגנון</span>
+      <span class="badge">תוכן דו-זמני: עברי ולועזי</span>
+    </div>
+    <div class="cta-row">
+      <a class="cta" href="https://github.com/AnLoMinus/Israel" target="_blank" rel="noopener">למאגר ב-GitHub ↗</a>
+      <a class="cta secondary" href="https://github.com/AnLoMinus/Israel/blob/main/ROADMAP.md" target="_blank" rel="noopener">מפת דרכים מלאה</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="vision">
+      <h2>חזון ותכולה</h2>
+      <p>המיזם מבקש לרכז בקוד פתוח תשתיות ידע, מפות, תכני A4 וכלי קהילה על ישראל — לטובת חינוך, השראה ושיתוף. הכל מתחיל בשלד מסודר המשלב נגישות, הדפסה, אתר ותרומה של הקהילה.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>שלד RepoCraft</h3>
+          <p>מבנה קבצים אחיד ומנוהל: מדיניות, תרומות, אבטחה, מפת דרכים ויומן שינויים.</p>
+        </div>
+        <div class="card">
+          <h3>GitHub Pages</h3>
+          <p>צינור אוטומטי בקובץ יחיד: כל תוכן ה-HTML הזה מועתק ישירות לאתר.</p>
+        </div>
+        <div class="card">
+          <h3>קהילה פתוחה</h3>
+          <p>תבניות Issues ותהליכי תרומה ברורים — כדי לפתח יחד מאגר ידע עשיר.</p>
+        </div>
+        <div class="card">
+          <h3>תיעוד רב-שנתי</h3>
+          <p>קבצי README, LICENSE, ROADMAP, CHANGELOG ו-CITATIONS מעודכנים ופתוחים להרחבה.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="knowledge">
+      <h2>צירי ידע מרכזיים</h2>
+      <p>הדפים תחת `docs/knowledge` מציעים התחלה מנומקת לפרקי הליבה שנקבעו לגרסה 0.2.0. כל קישור פותח את הטיוטה המקורית בקובץ ה-Markdown.</p>
+      <div class="knowledge-links">
+        <a href="knowledge/history.md" target="_blank" rel="noopener">היסטוריה — תקופות עיקריות ומקורות</a>
+        <a href="knowledge/geography.md" target="_blank" rel="noopener">גאוגרפיה — אזורים, אקלים ותשתיות</a>
+        <a href="knowledge/people.md" target="_blank" rel="noopener">אנשים — דמוגרפיה, זהות וקהילות</a>
+        <a href="knowledge/bible-and-tradition.md" target="_blank" rel="noopener">מקרא ומסורת — מעגל השנה ומקורות</a>
+        <a href="knowledge/language-hebrew.md" target="_blank" rel="noopener">שפה עברית — התחדשות ולימוד</a>
+        <a href="knowledge/metrics.md" target="_blank" rel="noopener">מדדים — נתונים חברתיים, כלכליים וביטחוניים</a>
+      </div>
+    </section>
+
+    <section id="media">
+      <h2>מדיה וויזואליזציה (גרסה 0.3.0)</h2>
+      <p>הגרסה הבאה תתמקד בהוספת שכבות עיצוב ומדיה. לעת עתה משובצים קבצי מציין מיקום המעידים על המיקומים והסגנון הכללי. ניתן להשתמש בהם כבר כבסיס, ולהחליפם בהמשך בנכסים מעוצבים.</p>
+      <div class="media-gallery">
+        <div class="media-card">
+          <img src="media/maps/israel-outline-placeholder.svg" alt="מפת ישראל — מציין מיקום" />
+          <div class="info">
+            <strong>מפת קווי מתאר</strong>
+            <p>קובץ SVG בסיסי ב-`docs/media/maps/` להחלפה במפה מעוצבת ועתירת שכבות.</p>
+          </div>
+        </div>
+        <div class="media-card">
+          <img src="media/images/metrics-dashboard-placeholder.svg" alt="אינפוגרפיקה למדדים" />
+          <div class="info">
+            <strong>אינפוגרפיקת מדדים</strong>
+            <p>לוח מחוונים מינימלי לסימון המקום שבו תופיע אינפוגרפיקה אמיתית.</p>
+          </div>
+        </div>
+        <div class="media-card">
+          <div class="info">
+            <strong>הנחיות מדיה</strong>
+            <p>ראו `media/README.md` להנחיות צבעים, פורמטים ותהליך עבודה לגרסה 0.3.0.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="progress">
+      <h2>התקדמות בפרויקט</h2>
+      <p><span class="status-tag">הושלם 0.2.0</span> <span class="status-tag pending">בפיתוח 0.3.0</span></p>
+      <div class="grid">
+        <div class="card">
+          <h3>הושלם</h3>
+          <ul class="checklist">
+            <li>הקמת שלד מאגר RepoCraft מלא בעברית.</li>
+            <li>תהליך GitHub Pages בקובץ יחיד (HTML+CSS+JS).</li>
+            <li>טיוטות מעמיקות לכל פרקי הידע המרכזיים.</li>
+            <li>תבניות Issues ומדיניות קהילה.</li>
+            <li>עדכון יומן השינויים ותקציר מפת הדרכים.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>בקרוב — גרסה 0.3.0</h3>
+          <ul class="checklist">
+            <li class="pending">עיצוב חזותי משודרג וסט מפות אינטראקטיבי.</li>
+            <li class="pending">הוספת שכבות מדיה (תמונות, מפות SVG, אינפוגרפיקה).</li>
+            <li class="pending">שיפור נגישות, אנימציות עדינות וקישורים בתוך דפי הידע.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2>מפת דרכים</h2>
+      <div class="timeline">
+        <div class="timeline-item completed">
+          <h3>גרסה 0.1.0 — שלד ו-Pages</h3>
+          <p>הקמת שלד RepoCraft, תהליך פריסה אוטומטי וקבצי תיעוד בסיסיים.</p>
+        </div>
+        <div class="timeline-item completed">
+          <h3>גרסה 0.2.0 — זרעי ידע</h3>
+          <p>טיוטות מפורטות לכל פרקי הידע, תבנית A4 יומית מעודכנת ודף בית עשיר.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>גרסה 0.3.0 — עיצוב ומדיה</h3>
+          <p>יצירת מערכת חזותית, סט מפות ושכבות מדיה, שיפור חוויית המשתמש באתר.</p>
+        </div>
+        <div class="timeline-item future">
+          <h3>גרסה 0.4.0 — נתונים ומפות</h3>
+          <p>הוספת מדדים, אינפוגרפיקה, מקור-נתונים וקישוריות פתוחה (data.gov.il, למ"ס).</p>
+        </div>
+        <div class="timeline-item future">
+          <h3>גרסה 1.0.0 — השקה לציבור</h3>
+          <p>הקפאת תכנים, בדיקות נגישות, חיפוש פנימי ופרסום רשמי.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="a4">
+      <h2>מרכז A4</h2>
+      <p>המאגר כולל תבניות להדפסה בדף אחד, לשיתוף יומי, שבועי או חגיגי. תבנית הבסיס המעודכנת זמינה בקובץ <code>a4/daily-israel-a4.md</code> ומכילה טבלה למבנה, שדות מילוי וצ'קליסט הפקה.</p>
+      <div class="rap">
+        אור לאומות, שורשים בחול ✨<br />
+        דפים עולים, חכמה לפי דרישה ⚡️<br />
+        מציון כותבים, אמת מתרחבה 📜<br />
+        ישראל — HolyLand, הלב מבין 🕊️
+      </div>
+    </section>
+
+    <section id="community">
+      <h2>קהילה וקרדיטים</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>מסמכי מדיניות</h3>
+          <p>ראו <code>CODE_OF_CONDUCT.md</code>, <code>CONTRIBUTING.md</code>, <code>SECURITY.md</code>, <code>SUPPORT.md</code> לנוהל מלא.</p>
+        </div>
+        <div class="card">
+          <h3>משאבים מהירים</h3>
+          <div class="resource-list">
+            <a href="https://www.hebcal.com/converter" target="_blank" rel="noopener">ממיר תאריכים — Hebcal</a>
+            <a href="https://www.timeanddate.com/worldclock/israel/jerusalem" target="_blank" rel="noopener">זמן מקומי — Jerusalem</a>
+            <a href="https://data.gov.il/" target="_blank" rel="noopener">מאגרי נתונים — data.gov.il</a>
+            <a href="https://hebrew-academy.org.il/" target="_blank" rel="noopener">האקדמיה ללשון עברית</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>קרדיט</h3>
+          <p>יזם המאגר: <a href="https://github.com/AnLoMinus" target="_blank" rel="noopener">AnLoMinus</a>. פרויקט בקוד פתוח לרווחת הקהילה.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 ישראל — HolyLand (HL). רישיון MIT. "כי מציון תצא תורה ודבר ה׳ מירושלים".</p>
+    <p><a href="#top">חזרה לראש העמוד ↑</a></p>
+  </footer>
+
+  <script>
+    const navLinks = Array.from(document.querySelectorAll('.floating-nav a'));
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setActiveLink() {
+      const scrollPos = window.scrollY + window.innerHeight / 3;
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.offsetTop <= scrollPos) {
+          current = section;
+        }
+      }
+      navLinks.forEach(link => {
+        const isActive = link.getAttribute('href') === '#' + current.id;
+        link.classList.toggle('active', isActive);
+      });
+    }
+
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+    setActiveLink();
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        const targetId = link.getAttribute('href');
+        if (targetId.startsWith('#')) {
+          event.preventDefault();
+          const el = document.querySelector(targetId);
+          if (el) {
+            window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

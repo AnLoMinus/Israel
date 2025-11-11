@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="600" height="900" viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3f51b5" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ffb300" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)" rx="40" />
+  <path d="M324 60 L348 120 L330 210 L354 260 L336 340 L360 420 L324 510 L342 600 L330 690 L318 780 L276 840 L240 820 L246 760 L228 680 L246 580 L228 500 L246 420 L234 340 L246 240 L264 170 L270 120 L300 80 Z"
+        fill="#ffffff" stroke="#3f51b5" stroke-width="6" stroke-linejoin="round" opacity="0.85" />
+  <circle cx="300" cy="130" r="14" fill="#ffb300" />
+  <text x="300" y="130" text-anchor="middle" dominant-baseline="middle"
+        font-family="'Rubik', 'Assistant', sans-serif" font-size="20" fill="#0f172a">
+    צפון
+  </text>
+  <text x="300" y="320" text-anchor="middle" font-family="'Rubik'" font-size="28" fill="#1b1b2f" font-weight="600">
+    ישראל — קווי מתאר
+  </text>
+  <text x="300" y="360" text-anchor="middle" font-family="'Assistant'" font-size="20" fill="#1b1b2f">
+    (קובץ מציין מיקום להחלפה בגרסה 0.3.0)
+  </text>
+  <text x="300" y="820" text-anchor="middle" font-family="'Assistant'" font-size="18" fill="#1b1b2f" opacity="0.7">
+    HolyLand (HL) • Placeholder Map Asset
+  </text>
+</svg>

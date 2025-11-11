@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#f8f7ff" stop-opacity="0.86" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3f51b5" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#00b894" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="40" fill="url(#panel)" />
+  <rect x="60" y="60" width="1080" height="120" rx="26" fill="#3f51b5" opacity="0.1" />
+  <text x="600" y="125" text-anchor="middle" font-family="'Rubik', 'Assistant', sans-serif" font-size="48" fill="#1b1b2f" font-weight="600">
+    מדדי ישראל — מציין מיקום
+  </text>
+  <text x="600" y="170" text-anchor="middle" font-family="'Assistant'" font-size="22" fill="#1b1b2f" opacity="0.7">
+    להחלפה באינפוגרפיקה אמיתית בגרסה 0.3.0
+  </text>
+
+  <rect x="90" y="220" width="320" height="200" rx="20" fill="#3f51b5" opacity="0.15" />
+  <text x="250" y="270" text-anchor="middle" font-size="26" font-family="'Rubik'" fill="#1b1b2f">אוכלוסייה</text>
+  <text x="250" y="320" text-anchor="middle" font-size="44" font-family="'Rubik'" fill="#3f51b5" font-weight="700">9.8M</text>
+  <text x="250" y="360" text-anchor="middle" font-size="20" font-family="'Assistant'" fill="#1b1b2f" opacity="0.7">(+1.7% yoy)</text>
+
+  <rect x="440" y="220" width="320" height="200" rx="20" fill="#00b894" opacity="0.16" />
+  <text x="600" y="270" text-anchor="middle" font-size="26" font-family="'Rubik'" fill="#1b1b2f">תוצר לנפש</text>
+  <text x="600" y="320" text-anchor="middle" font-size="44" font-family="'Rubik'" fill="#00b894" font-weight="700">$49K</text>
+  <text x="600" y="360" text-anchor="middle" font-size="20" font-family="'Assistant'" fill="#1b1b2f" opacity="0.7">מקור: OECD (2024)</text>
+
+  <rect x="790" y="220" width="320" height="200" rx="20" fill="#ffb300" opacity="0.18" />
+  <text x="950" y="270" text-anchor="middle" font-size="26" font-family="'Rubik'" fill="#1b1b2f">חדשנות</text>
+  <text x="950" y="320" text-anchor="middle" font-size="44" font-family="'Rubik'" fill="#ffb300" font-weight="#700">#5</text>
+  <text x="950" y="360" text-anchor="middle" font-size="20" font-family="'Assistant'" fill="#1b1b2f" opacity="0.7">Global Innovation Index</text>
+
+  <rect x="90" y="470" width="460" height="240" rx="26" fill="#3f51b5" opacity="0.12" />
+  <text x="120" y="520" font-family="'Rubik'" font-size="26" fill="#1b1b2f" font-weight="600">התפלגות אוכלוסייה</text>
+  <polyline points="140,650 220,560 300,610 380,520 440,600" fill="none" stroke="url(#accent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+
+  <rect x="590" y="470" width="520" height="240" rx="26" fill="#3f51b5" opacity="0.12" />
+  <text x="620" y="520" font-family="'Rubik'" font-size="26" fill="#1b1b2f" font-weight="600">מדד קיימות</text>
+  <rect x="640" y="560" width="120" height="90" rx="16" fill="#00b894" opacity="0.2" />
+  <text x="700" y="615" text-anchor="middle" font-family="'Rubik'" font-size="30" fill="#00b894" font-weight="700">82</text>
+  <rect x="800" y="560" width="120" height="90" rx="16" fill="#ffb300" opacity="0.2" />
+  <text x="860" y="615" text-anchor="middle" font-family="'Rubik'" font-size="30" fill="#ffb300" font-weight="700">62</text>
+  <rect x="960" y="560" width="120" height="90" rx="16" fill="#3f51b5" opacity="0.2" />
+  <text x="1020" y="615" text-anchor="middle" font-family="'Rubik'" font-size="30" fill="#3f51b5" font-weight="700">74</text>
+
+  <text x="600" y="740" text-anchor="middle" font-family="'Assistant'" font-size="20" fill="#1b1b2f" opacity="0.7">
+    Placeholder infographic • Designed for Israel HL v0.3.0
+  </text>
+</svg>
